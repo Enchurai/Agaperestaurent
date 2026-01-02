@@ -1,0 +1,442 @@
+/* Google fonts for stylish text */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    color: #ffffff;
+}
+
+/* Sections ------------------------------------------------------- */
+
+.section {
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    animation: bgZoom 20s infinite alternate ease-in-out;
+}
+
+@keyframes bgZoom {
+    from { background-size: 110%; }
+    to   { background-size: 120%; }
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+}
+
+.home    { background-image: url("images/image1.jpg"); }
+.about   { background-image: url("images/image05.jpg"); }
+.opening { background-image: url("images/image2.jpg"); }
+.reserve { background-image: url("images/image3.jpg"); }
+.delivery{ background-image: url("images/image3.jpg"); }
+
+/* Typography ----------------------------------------------------- */
+
+.title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 5vw, 4.8rem);
+    letter-spacing: 0.15em;
+    z-index: 2;
+    text-align: center;
+}
+
+.subtitle {
+    font-size: clamp(1.1rem, 1.6vw, 1.5rem);
+    z-index: 2;
+    margin-top: 8px;
+    text-align: center;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 3.8vw, 3.4rem);
+    z-index: 2;
+    margin-bottom: 24px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.hero-content {
+    z-index: 2;
+}
+
+.text-box p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+.highlight-line {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+.opening .text-box {
+    font-size: 1.2rem;
+    padding: 28px 34px;
+    line-height: 1.75;
+}
+
+.opening .section-title {
+    font-size: clamp(3rem, 4vw, 4rem);
+}
+/* Side menu (left buttons) -------------------------------------- */
+
+.side-menu {
+    position: fixed;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    z-index: 999;
+}
+
+.side-menu a {
+    margin: 8px 0;
+    padding: 10px 20px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    background: rgba(255,255,255,0.22);
+    border-radius: 16px;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.4);
+    transition: all 0.25s ease;
+}
+
+.side-menu a:hover {
+    background: rgba(255,255,255,0.9);
+    color: #111;
+    transform: translateX(4px);
+}
+
+/* Top header (your Figma style) --------------------------------- */
+
+.main-header {
+    position: fixed;
+    top: 18px;
+    left: 0;
+    width: 100%;
+    padding: 0 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 1000;
+    pointer-events: none; /* Only buttons inside clickable */
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    pointer-events: auto;
+}
+
+.header-btn {
+    padding: 10px 22px;
+    background: rgba(255,255,255,0.92);
+    color: #111;
+    border-radius: 3px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+}
+
+.header-btn:hover {
+    background: #111;
+    color: #fff;
+    box-shadow: 0 0 15px rgba(0,0,0,0.35);
+}
+
+/* circular hamburger (top right) */
+.header-menu {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.3);
+    background: rgba(255,255,255,0.92);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.header-menu span {
+    width: 18px;
+    height: 2px;
+    background: #111;
+}
+
+.header-menu:hover {
+    box-shadow: 0 0 15px rgba(0,0,0,0.35);
+    transform: translateY(-1px);
+}
+
+/* Buttons -------------------------------------------------------- */
+
+.btn-light,
+.btn-red,
+.btn-dark {
+    border-radius: 8px;
+    padding: 12px 20px;
+    cursor: pointer;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.25s ease;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.btn-light { background: white; color: #111; border: none; }
+.btn-red   { background: #e02626; color: white; border: none; }
+.btn-dark  { background: #000; color: white; border: none; }
+
+.btn-light:hover,
+.btn-red:hover,
+.btn-dark:hover {
+    box-shadow: 0 0 14px rgba(255,255,255,0.9);
+    transform: translateY(-2px) scale(1.03);
+}
+
+/* Glass / card style --------------------------------------------- */
+
+.glass,
+.text-box,
+.form,
+.menu-card,
+.delivery-box > div,
+.contact-form,
+.contact-card {
+    background: rgba(0,0,0,0.55);
+    border-radius: 14px;
+    padding: 22px 26px;
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255,255,255,0.23);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.45);
+    z-index: 2;
+}
+
+/* Form & delivery layout ----------------------------------------- */
+
+.form {
+    width: 90%;
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form input {
+    width: 100%;
+    padding: 12px 14px;
+    margin: 8px 0 12px;
+    border-radius: 6px;
+    border: none;
+    font-size: 0.95rem;
+}
+
+.delivery-box {
+    display: flex;
+    gap: 40px;
+    z-index: 2;
+}
+
+.delivery-box h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+/* Contact page cards --------------------------------------------- */
+
+.contact-form {
+    width: 90%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    border-radius: 8px;
+    border: none;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+}
+
+.contact-channels {
+    margin-top: 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    z-index: 2;
+}
+
+.contact-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 260px;
+}
+
+.contact-card img {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: white;
+    padding: 4px;
+}
+
+/* Animations (scroll + hover float) ------------------------------ */
+
+.fade-in,
+.slide-up,
+.slide-left,
+.slide-right {
+    opacity: 0;
+    transition: all 1.2s ease;
+}
+
+.fade-in.show    { opacity: 1; transform: translateY(0); }
+.slide-up        { transform: translateY(40px); }
+.slide-up.show   { opacity: 1; transform: translateY(0); }
+.slide-left      { transform: translateX(-40px); }
+.slide-left.show { opacity: 1; transform: translateX(0); }
+.slide-right     { transform: translateX(40px); }
+.slide-right.show{ opacity: 1; transform: translateX(0); }
+
+.glass:hover,
+.contact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 55px rgba(0,0,0,0.6);
+}
+
+/* Floating Social Icons ------------------------------------------ */
+
+.floating-icons {
+    position: fixed;
+    right: 20px;
+    bottom: 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 9999;
+}
+
+.floating-icons img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: white;
+    padding: 6px;
+    box-shadow: 0px 0px 10px rgba(0,0,0,0.3);
+    transition: transform 0.25s ease;
+}
+
+.floating-icons img:hover {
+    transform: scale(1.08);
+}
+
+/* Mobile menu button --------------------------------------------- */
+
+.menu-toggle {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    background: rgba(0,0,0,0.75);
+    color: white;
+    padding: 10px 14px;
+    font-size: 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: none;
+    z-index: 1100;
+}
+
+/* Footer --------------------------------------------------------- */
+
+footer {
+    background: black;
+    padding: 18px 10px;
+    text-align: center;
+    color: white;
+    font-size: 0.9rem;
+}
+
+footer .icons img {
+    width: 26px;
+    margin: 0 8px;
+}
+
+/* Responsive settings -------------------------------------------- */
+
+@media (max-width: 900px) {
+    .section {
+        padding: 24px;
+        text-align: center;
+    }
+
+    .delivery-box {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .main-header {
+        padding: 0 16px;
+    }
+}
+
+@media (max-width: 768px) {
+    .side-menu { display: none; }
+    .side-menu.active { display: flex; }
+    .menu-toggle { display: block; }
+    .header-menu { display: none; } /* use big hamburger only on small screens */
+}
+/* ABOUT US text box fixes */
+.about-box {
+    background: rgba(0,0,0,0.70);   /* darker for readability */
+    padding: 32px 40px;
+    max-width: 780px;
+    margin-left: 120px;             /* moves text away from left buttons */
+    line-height: 1.85;
+    font-size: 1.15rem;
+    border: 1px solid rgba(255,255,255,0.28);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+}
+
+@media (max-width: 1000px) {
+    .about-box {
+        margin-left: 80px;
+        max-width: 720px;
+    }
+}
+
+@media (max-width: 800px) {
+    .about-box {
+        margin-left: 0; /* center on small screens */
+        max-width: 90%;
+    }
+}
